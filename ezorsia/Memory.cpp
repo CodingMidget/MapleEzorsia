@@ -59,6 +59,13 @@ void Memory::WriteMemory(const DWORD dwOriginAddress, const void* src, const siz
     VirtualProtect((LPVOID)dwOriginAddress, nSize, dwOldProtect, &dwOldProtect);
 }
 
+void Memory::WriteByteArray(const DWORD dwOriginAddress, std::initializer_list<unsigned char> bytes) {
+	DWORD dwOldProtect;
+	VirtualProtect((LPVOID)dwOriginAddress, bytes.size(), PAGE_EXECUTE_READWRITE, &dwOldProtect);
+	std::copy(bytes.begin(), bytes.end(), (unsigned char*)dwOriginAddress);
+	VirtualProtect((LPVOID)dwOriginAddress, bytes.size(), dwOldProtect, &dwOldProtect);
+}
+
 void Memory::CodeCave(void* ptrCodeCave, const DWORD dwOriginAddress, const int nNOPCount) {
 	__try {
 		if (nNOPCount) FillBytes(dwOriginAddress, 0x90, nNOPCount); // create space for the jmp

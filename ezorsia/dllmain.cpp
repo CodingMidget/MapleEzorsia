@@ -6,6 +6,8 @@
 #include "Discord.h"
 #include "Hooks.h"
 #include "INIReader.h"
+#include "BossHP/BossHP.h"
+#include "ExpandTeleportRock/CMapTransferExpand.h"
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
 {
@@ -33,6 +35,8 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 
 		Client::UpdateResolution();
 		Client::ApplyMods();
+		BossHP::Hook();
+		CMapTransferExpand::Expand();
 
 		if (reader.GetBoolean("general", "discord_presence", false)) {
 			Discord::StartThread();

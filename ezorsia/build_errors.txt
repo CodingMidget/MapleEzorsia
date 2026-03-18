@@ -1,0 +1,10 @@
+Severity	Code	Description	Project	File	Line	Suppression State	Details
+Error	C3861	'sprintf': identifier not found	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	45		
+Error	C2065	'show_overlay': undeclared identifier	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	86		
+Error	C2065	'show_overlay': undeclared identifier	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	86		
+Error	C2065	'show_overlay': undeclared identifier	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	93		
+Error	C2065	'show_overlay': undeclared identifier	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	98		
+Error	C2065	'limit_speed': undeclared identifier	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	102		
+Error	C2065	'limit_speed': undeclared identifier	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	103		
+Error	C2065	'show_overlay': undeclared identifier	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	115		
+Error	C3861	'sprintf': identifier not found	ezorsia	C:\Users\lim-c\OneDrive\Desktop\CleanMaplestory\Ezorsia\ezorsia\hooks\SimpleD3D9ImGuiHook.cpp	178		

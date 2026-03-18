@@ -21,11 +21,7 @@ void Memory::FillBytes(const DWORD dwOriginAddress, const unsigned char ucValue,
 }
 
 void Memory::WriteString(const DWORD dwOriginAddress, const char* sContent, const size_t nSize) {
-	//memset((void*)dwOriginAddress, *sContent, nSize);
-    DWORD dwOldProtect;
-    VirtualProtect((LPVOID)dwOriginAddress, nSize, PAGE_EXECUTE_READWRITE, &dwOldProtect);
-    memset((void*)dwOriginAddress, *sContent, nSize);
-    VirtualProtect((LPVOID)dwOriginAddress, nSize, dwOldProtect, &dwOldProtect);
+    WriteMemory(dwOriginAddress, sContent, nSize);
 }
 
 void Memory::WriteByte(const DWORD dwOriginAddress, const unsigned char ucValue) {
@@ -52,6 +48,17 @@ void Memory::WriteInt(const DWORD dwOriginAddress, const unsigned int dwValue) {
     VirtualProtect((LPVOID)dwOriginAddress, sizeof(unsigned int), dwOldProtect, &dwOldProtect);
 }
 
+void Memory::WriteValue(const DWORD dwOriginAddress, const unsigned int dwValue) {
+    WriteInt(dwOriginAddress, dwValue);
+}
+
+void Memory::WriteDouble(const DWORD dwOriginAddress, const double dValue) {
+    DWORD dwOldProtect;
+    VirtualProtect((LPVOID)dwOriginAddress, sizeof(double), PAGE_EXECUTE_READWRITE, &dwOldProtect);
+    *(double*)dwOriginAddress = dValue;
+    VirtualProtect((LPVOID)dwOriginAddress, sizeof(double), dwOldProtect, &dwOldProtect);
+}
+
 void Memory::WriteMemory(const DWORD dwOriginAddress, const void* src, const size_t nSize) {
     DWORD dwOldProtect;
     VirtualProtect((LPVOID)dwOriginAddress, nSize, PAGE_EXECUTE_READWRITE, &dwOldProtect);
@@ -72,4 +79,9 @@ void Memory::CodeCave(void* ptrCodeCave, const DWORD dwOriginAddress, const int 
 		WriteByte(dwOriginAddress, 0xe9); // jmp instruction
 		WriteInt(dwOriginAddress + 1, (int)(((int)ptrCodeCave - (int)dwOriginAddress) - 5)); // [jmp(1 byte)][address(4 bytes)]
 	} __except (EXCEPTION_EXECUTE_HANDLER) {}
+}
+
+void Memory::PatchNop(DWORD dwOriginAddress, int nCount)
+{
+	FillBytes(dwOriginAddress, 0x90, nCount);
 }

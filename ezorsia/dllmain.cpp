@@ -8,12 +8,21 @@
 #include "INIReader.h"
 #include "BossHP/BossHP.h"
 #include "ExpandTeleportRock/CMapTransferExpand.h"
+#include "BodyRelMove.h"
+
+// ImGui & D3D8to9 Hook Initializers
+void InitializeD3D8to9Hook();
+// void InstallD3D9Hooks; // Now handled by Lazy Hooking
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
 {
 	switch (ul_reason_for_call) {
 	case DLL_PROCESS_ATTACH:
 	{
+		// Initialize D3D8-to-D3D9 Wrapper 
+		// (Hooks for ImGui will be installed lazily when the device is created)
+		// InitializeD3D8to9Hook();
+
 		INIReader reader("config.ini");
 		if (reader.GetBoolean("general", "debug", false)) {
 			Logger::CreateConsole();
@@ -35,8 +44,16 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 
 		Client::UpdateResolution();
 		Client::ApplyMods();
+		// Client::PatchIP("127.0.0.1");
 		BossHP::Hook();
 		CMapTransferExpand::Expand();
+		BodyRelMove::Hook();
+		Client::ExpandedUI();
+		Client::QuickSlot();
+		Client::CustomSkills();
+		Client::ExistingSkills();
+		Client::ApplyDamageCap();
+		Client::QualityOfLife();
 
 		if (reader.GetBoolean("general", "discord_presence", false)) {
 			Discord::StartThread();
